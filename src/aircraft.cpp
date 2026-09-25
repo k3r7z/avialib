@@ -65,3 +65,7 @@ void aircraft_t::set_velocity(vec3_t velocity){
 void aircraft_t::set_acceleration(vec3_t acceleration){
     acc = acceleration;
 }
+
+void aircraft_t::set_throttle_pos(int pos){
+    eng.set_throttle_pos(pos);
+}
