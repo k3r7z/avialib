@@ -1,14 +1,15 @@
 /**
-   @file algebra.h
-   @brief Contains common algebra objects and operations
-*/
+ * @file
+ */
 
 #ifndef ALGEBRA
 #define ALGEBRA
 
-/** @class Represents a vector in R3 space. */
+/**
+ * @class vec3_t
+ * @brief Represents a vector in R3 space.
+ */
 struct vec3_t{
-public:
     double x, y, z;
 };
 

@@ -1,7 +1,14 @@
+/**
+ * @file
+ */
+
 #ifndef ENGINE
 #define ENGINE
 
-/** @class Aircraft engine abstraction */
+/**
+ * @class engine_t
+ * @brief Aircraft engine abstraction
+ */
 class engine_t{
     
     /** @brief The maximum force the engine can produce in newtons. */
@@ -25,12 +32,10 @@ public:
     */
     int throttle_pos();
 
-    /** @brief Increase throttle by 1 and returns the current value. It won't exceed 100. */
-    int throttle_up();
-
-    /** @brief Decrease throttle by 1 and returns the current value. It won't go below 0. */
-    int throttle_down();
-    
+    /** @brief Sets throttle position
+	@param [in]  pos New position in percentage (0-100)
+    */
+    void set_throttle_pos(int pos);
 };
 
 #endif

@@ -1,12 +1,17 @@
+/**
+ * @file
+ */
+
 #ifndef CESSNA
 #define CESSNA
 
 #include "aircraft.h"
 #include "algebra.h"
 
-/** @class c172_t
-    @brief Cessna 172 abstraction
-*/
+/**
+ * @class c172_t
+ * @brief Cessna 172 abstraction
+ */
 class c172_t : public aircraft_t {
 
 public:
