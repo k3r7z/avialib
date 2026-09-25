@@ -7,7 +7,7 @@ void update_dynamics(aircraft_t *a, double dt){
     double mass = a->mass();
     vec3_t fwd_dir = a->forward_direction();
     double max_thrust = a->max_thrust();
-    int thr_coef = a->throttle_pos() / 100;
+    double thr_coef = (double) a->throttle_pos() / 100;
     double current_thr = max_thrust * thr_coef;
 
     vec3_t total_force = {
