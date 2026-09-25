@@ -1,4 +1,5 @@
 #include "../include/engine.h"
+#include <assert.h>
 
     
 engine_t::engine_t(double max_thrust)
@@ -16,14 +17,7 @@ int engine_t::throttle_pos(){
 }
 
 
-int engine_t::throttle_up(){
-    if(thr_pos < 100)
-	++thr_pos;
-    return thr_pos;
-}
-
-int engine_t::throttle_down(){
-    if(thr_pos > 0)
-	--thr_pos;
-    return thr_pos;
+void engine_t::set_throttle_pos(int pos){ 
+    assert(0 <= pos && pos < 101);
+    thr_pos = pos;
 }
