@@ -2,113 +2,170 @@
  * @file
  */
 
-#ifndef AIRCRAFT
-#define AIRCRAFT
+#ifndef AIRCRAFT_H
+#define AIRCRAFT_H
 
 #include "engine.h"
-#include "algebra.h"
+#include <cstddef>
+#include <glm/ext/vector_double3.hpp>
+#include <glm/ext/vector_float3.hpp>
+#include <glm/vec3.hpp>
+#include <glm/mat3x3.hpp>
+#include <vector>
 
 /**
- * @class aircraft_t
- * @brief Represents a real physical aircraft in the simulation environment
+ * @namespace avialib
+ * @brief Aviation Simulation Library
+ *
+ * Common namespace for all aviation related elemets
  */
-class aircraft_t {
-    
-    vec3_t pos;         ///< Aircraft's position relative to the origin in meters
-    vec3_t vel;         ///< Aircraft's velocity */
-    vec3_t acc;         ///< Aircraft's acceleration
-    double M;           ///< Aircraft's total empty mass
-    vec3_t fwd_dir;     ///< Normalized vector pointing through the aircraft's nose
-    engine_t eng;       ///< Power plant
 
-public:
-    /**
-     *@brief Aircraft's main constructor.
-     * @param [in] mass        Aircraft's total mass
-     * @param [in] r0          Initial position relative to default frame of reference
-     * @param [in] v0          Initial velocity
-     * @param [in] a0          Initial acceleration
-     * @param [in] engine      Aircraft's single engine type
-     * @param [in] forward_dir Initial forward direction
-     * @note It assumes a mono engine aircraft (for now)
-     */
-    aircraft_t(vec3_t r0, vec3_t v0, vec3_t a0, double mass, engine_t engine, vec3_t forward_dir);
-
-
-    /**
-     * @brief Returns aircraft's forward direction, where its nose is pointing to.
-     * @return The direction vector normalized
-     */
-    vec3_t forward_direction();
+// TODO: Change name for a more explicit one?
+namespace avialib
+{
+    struct aircraft_configuration {
+    	glm::dvec3 position{0.0};
+	glm::dvec3 velocity{0.0};
+	glm::dvec3 acceleration{0.0};
+	glm::dmat3 axes;
+	double mass = 0.0;
+	std::vector<avialib::engine_t> engines;
+    };
     
     /**
-     * @brief Returns aircraft's position
-     * @return Current position as a 3 dimensional vector in meters
+     * @class aircraft_t
+     * @brief Represents a real physical aircraft in the simulation environment
      */
-    vec3_t position();
+    class aircraft_t
+    {
+    	glm::dvec3 position_;         			///< Position relative to the origin in meters
+	glm::dvec3 velocity_;         			///< Velocity
+	glm::dvec3 acceleration_;             		///< Acceleration
+	glm::dmat3 axes_;				///< Aircraft orthonormal axes (forward, right and upwards)
+	double mass_;  					///< Total aircraft mass
+	std::vector<avialib::engine_t> engines_;	///< List of all engines the aircraft has
+
+    public:
+	/**
+	 * @brief Main constructor.
+	 *
+	 * Checks all the received parameters fit requirements,
+	 * e.g., mass is positive or at least one enginbe is passed
+	 * 
+	 * @param [in] config		Aircraft's initial configuration
+	 */
+        aircraft_t(const aircraft_configuration &config);
+
+
+	/**
+	 * @brief Returns the aircraft's forward (nose) direction
+	 * @return A unit vector pointing forwards
+	 */
+	glm::dvec3 forward() const;
+
+	/**
+	 * @brief Returns the aircraft's right direction
+	 * @return A unit vector pointing to the right
+	 */
+	glm::dvec3 right() const;
+
+	/**
+	 * @brief Returns the aircraft's up direction
+	 * @return A unit vector pointing upwards
+	 */
+	glm::dvec3 up() const;
+
+
+	/**
+	 * @brief Returns aircraft's main axes
+	 * @return An orthonormal basis with the axes pointing to the forward, right and upwards direction
+	 */
+	glm::dmat3 axes() const;
+
+
+	/**
+	 * @brief Returns aircraft's position
+	 * @return Current position as a 3 dimensional vector in meters
+	 */
+	glm::dvec3 position() const;
 
     
-    /**
-     * @brief Returns aircraft's velocity
-     * @return Current velocity as a 3 dimensional vector in meters per second
-     */
-    vec3_t velocity();
+	/**
+	 * @brief Returns aircraft's velocity
+	 * @return Current velocity as a 3 dimensional vector in meters per second
+	 */
+	glm::dvec3 velocity() const;
 
     
-    /**
-     * @brief Returns aircraft's acceleration
-     * @return Current acceleration as a 3 dimensional vector in meters per seconds squared
-     */
-    vec3_t acceleration();
+	/**
+	 * @brief Returns aircraft's acceleration
+	 * @return Current acceleration as a 3 dimensional vector in meters per seconds squared
+	 */
+	glm::dvec3 acceleration() const;
 
     
-    /**
-     * @brief Returns aircraft's empty total mass
-     * @return Total mass in kilograms
-     */
-    double mass();
+	/**
+	 * @brief Returns aircraft's total mass
+	 * @return Total mass in kilograms
+	 */
+	double mass() const;
 
     
-    /**
-     * @brief Returns throttle current position of the sole engine
-     * @return Position in percentage (0-100)
-     */
-    int throttle_pos();
+	/**
+	 * @brief Returns the current thrust produced by the power plant (all engines)
+	 * @return Total thrust in newtons
+	 */
+	double current_thrust() const;
+
+	/**
+	 * @brief Returns the number of engines the power plant has
+	 * @return The number of engines
+	 */
+	int powerplant_size() const;
 
     
-    /**
-     * @brief Returns the maximum thrust produced by the aircraft power plant
-     * @return The maximum thrust in newtons
-     */
-    double max_thrust();
+	/**
+	 * @brief Returns the maximum thrust produced by the aircraft power plant
+	 * @return The maximum thrust in newtons
+	 */
+	double max_thrust() const;
     
 
-    /**
-     * @brief Returns aircraft maximum thrust. If it has more that one engine, the total thrust is the summatory of all engine's maximum thrusts.
-     * @param [in] perc The new position in percentage
-     */
-    void set_throttle_pos(int perc);
+	/**
+	 * @brief Sets the power plant throttle configuration
+	 * @param setting A vector of doubles, where the n-th element is the configuration of the n-th engine
+	 */
+	void set_throttle(const std::vector<double> &setting);
 
 
-    /**
-     * @brief Sets aircraft current position
-     * @param [in] pos The new position
-     */
-    void set_position(vec3_t pos);
+	/**
+	 * @brief Sets the throttle for one engine
+	 * @param engine The index of the engine from left to right from pilot's perspective
+	 * @param value The value of throttle in the range [0.0, 1.0]
+	 */
+	void set_throttle(std::size_t engine, double value);
 
 
-    /**
-     * @brief Sets aircraft current velocity
-     * @param [in] vel The new velocity
-     */
-    void set_velocity(vec3_t vel);
+	/**
+	 * @brief Sets aircraft current position
+	 * @param [in] pos The new position
+	 */
+	void set_position(glm::dvec3 pos);
 
 
-    /**
-     * @brief Sets aircraft's current acceleration
-     * @param [in] acc The new acceleration
-     */
-    void set_acceleration(vec3_t acc);
-};
+	/**
+	 * @brief Sets aircraft current velocity
+	 * @param [in] vel The new velocity
+	 */
+	void set_velocity(glm::dvec3 vel);
+
+
+	/**
+	 * @brief Sets aircraft's current acceleration
+	 * @param [in] acc The new acceleration
+	 */
+	void set_acceleration(glm::dvec3 acc);
+    };
+}
 
 #endif
