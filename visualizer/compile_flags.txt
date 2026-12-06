@@ -1,6 +1,0 @@
--std=c++20
--Wall
--Wextra
--Iinclude
--I../avialib/include
--I/usr/include/imgui
