@@ -4,7 +4,7 @@
 
 #ifndef SHADERS_H
 #define SHADERS_H
-#include <GL/gl.h>
+#include <glad/gl.h>
 
 
 /**

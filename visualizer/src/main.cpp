@@ -1,37 +1,34 @@
+#include "avialib.h"
+#include "aircraft_sprite.h"
 #include <cstddef>
-#include <glm/ext/vector_float3.hpp>
 #include <stdbool.h>
 #include <stdio.h>
+#include <array>
 #include <stdlib.h>
 #include <unistd.h>
 #include <GLFW/glfw3.h>
-#include <GL/gl.h>
 #include <assert.h>
 #include <imgui.h>
 #include <backends/imgui_impl_glfw.h>
 #include <backends/imgui_impl_opengl3.h>
-#include "../avialib/include/avialib.h"
 
 
 const double UPDATE_INTERVAL = 0.001;
 
-
-using avialib::aircraft_t;
-using avialib::engine_t;
-
 int main(int argc, char *argv[]){
 
-    avialib::aircraft_configuration config {
+    avialib::aircraft_configuration_t config {
 	.position = {0,0,0},
 	.velocity = {10,0,0},
 	.acceleration = {0,0,0},
 	.axes = { {1.0, 0.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 0.0, 1.0} },
 	.mass = 1000.0,
-	.engines = { engine_t(1000.0) }
+	.engines = { avialib::engine_t(1000.0) }
     };
     
-    aircraft_t aircraft(config);
-    std::vector<double> thr_setting = {0.0};
+    avialib::aircraft_t aircraft(config);
+    aircraft_sprite_t aircraft_sprite;
+    std::array<double, 4> thr_setting = {0.0};
     float ailerons_pos = 0.0;
     float stabilizer_pos = 0.0;
     const double dt = 1.0 / 240.0;
@@ -58,6 +55,7 @@ int main(int argc, char *argv[]){
 	glm::dvec3 pos = aircraft.position();
 	glm::dvec3 vel = aircraft.velocity();
 	glm::dvec3 acc = aircraft.acceleration();
+	aircraft_sprite.draw(aircraft);
 
 	ImGui::Begin("Data");
 	ImGui::Text("Position: <%.2f m, %.2f m, %.2f m>", pos.x, pos.y, pos.z);
