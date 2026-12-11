@@ -45,7 +45,7 @@ namespace avialib
 	 * 
 	 * @param [in] config		Aircraft's initial configuration
 	 */
-        aircraft_t(const aircraft_configuration &config);
+        aircraft_t(const aircraft_configuration_t &config);
 
 
 	/**

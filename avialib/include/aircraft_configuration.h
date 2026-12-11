@@ -12,7 +12,7 @@ namespace avialib {
     /**
      * @brief Describes an aircraft initial configuration used for an aircraft instatiation
      */
-    struct aircraft_configuration {
+    struct aircraft_configuration_t {
     	glm::dvec3 position{0.0};
 	glm::dvec3 velocity{0.0};
 	glm::dvec3 acceleration{0.0};

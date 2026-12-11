@@ -13,7 +13,7 @@
 
 using avialib::aircraft_t;
 
-aircraft_t::aircraft_t(const aircraft_configuration &config)
+aircraft_t::aircraft_t(const aircraft_configuration_t &config)
     : position_(config.position),
       velocity_(config.velocity),
       acceleration_(config.acceleration),
