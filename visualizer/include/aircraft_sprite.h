@@ -3,10 +3,11 @@
 #include "aircraft.h"
 #include <glad/gl.h>
 
+
 class aircraft_sprite_t { 
 
  public:
-    aircraft_sprite_t(const avialib::aircraft_configuration& config);
+    aircraft_sprite_t();
     ~aircraft_sprite_t();
     aircraft_sprite_t(const aircraft_sprite_t&) = delete;
     aircraft_sprite_t& operator=(const aircraft_sprite_t&) = delete;

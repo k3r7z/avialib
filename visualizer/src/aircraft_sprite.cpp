@@ -1,15 +1,15 @@
 #include "shaders.h"
+#include "aircraft_sprite.h"
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>
 #define STB_IMAGE_IMPLEMENTATION
 #include <glm/glm.hpp>
 #include <cstdio>
-#include "aircraft_sprite.h"
 #include <cassert>
 #include "stb/stb_image.h"
 
 
-aircraft_sprite_t::aircraft_sprite_t(const avialib::aircraft_configuration& config)
+aircraft_sprite_t::aircraft_sprite_t()
 {
     assert(load_texture() == 0);
     assert(init_vertex() == 0);
