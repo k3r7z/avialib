@@ -6,6 +6,7 @@
 #define AIRCRAFT_H
 
 #include "engine.h"
+#include "aircraft_configuration.h"
 #include <cstddef>
 #include <glm/ext/vector_double3.hpp>
 #include <glm/ext/vector_float3.hpp>
@@ -19,18 +20,8 @@
  *
  * Common namespace for all aviation related elemets
  */
-
-// TODO: Change name for a more explicit one?
 namespace avialib
 {
-    struct aircraft_configuration {
-    	glm::dvec3 position{0.0};
-	glm::dvec3 velocity{0.0};
-	glm::dvec3 acceleration{0.0};
-	glm::dmat3 axes;
-	double mass = 0.0;
-	std::vector<avialib::engine_t> engines;
-    };
     
     /**
      * @class aircraft_t
