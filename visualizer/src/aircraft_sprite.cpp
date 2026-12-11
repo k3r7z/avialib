@@ -1,6 +1,8 @@
+#include "shaders.h"
+#include <glm/ext/matrix_float4x4.hpp>
+#include <glm/ext/matrix_transform.hpp>
 #define STB_IMAGE_IMPLEMENTATION
-#include <GL/gl.h>
-#include <GL/glext.h>
+#include <glm/glm.hpp>
 #include <cstdio>
 #include "aircraft_sprite.h"
 #include <cassert>
@@ -87,13 +89,15 @@ int aircraft_sprite_t::init_vertex()
 
 int aircraft_sprite_t::init_shaders()
 {
-    int return_status = 0;
-    vert_shader_id = compile_shader(GL_VERTEX_SHADER, vert_shader_path);
-    frag_shader_id = compile_shader(GL_FRAGMENT_SHADER, frag_shader_path);
+    vert_shader_id = shaders::compile_shader(GL_VERTEX_SHADER, vert_shader_path);
+    frag_shader_id = shaders::compile_shader(GL_FRAGMENT_SHADER, frag_shader_path);
 
     if(vert_shader_id == 0 || frag_shader_id == 0){
-	return_status = 1;
-	goto delete_shaders;
+	glDeleteShader(vert_shader_id);
+	glDeleteShader(frag_shader_id);
+	vert_shader_id = 0;
+	frag_shader_id = 0;
+	return 1;
     }
 
     this->shader_id = glCreateProgram();
@@ -108,18 +112,25 @@ int aircraft_sprite_t::init_shaders()
 	char log[512];
 	glGetProgramInfoLog(shader_id, sizeof(log), nullptr, log);
 	fprintf(stderr, "Shader link error: %s\n", log);
-	return_status = 1;
+	glDetachShader(shader_id, vert_shader_id);
+	glDetachShader(shader_id, frag_shader_id);
+	glDeleteShader(vert_shader_id);
+	glDeleteShader(frag_shader_id);
+	glDeleteProgram(shader_id);
+	vert_shader_id = 0;
+	frag_shader_id = 0;
+	shader_id = 0;
+	return 1;
     }
 
     glDetachShader(shader_id, vert_shader_id);
     glDetachShader(shader_id, frag_shader_id);
-    glDeleteProgram(shader_id);
-
- delete_shaders:
     glDeleteShader(vert_shader_id);
     glDeleteShader(frag_shader_id);
-
-    return return_status;
+    vert_shader_id = 0;
+    frag_shader_id = 0;
+    
+    return 0;
 }
 
 
@@ -134,7 +145,49 @@ aircraft_sprite_t::~aircraft_sprite_t()
 }
 
 
-void aircraft_sprite_t::draw(const avialib::aircraft_t& aircrfaft)
+void aircraft_sprite_t::draw(const avialib::aircraft_t& aircraft)
 {
-    
+    glUseProgram(shader_id);
+
+    /* Enable alpha blending so transparent pixels around the PNG don't draw a solid box */
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    const heading_rad = glm::radians(static_cast<float>(aircraft.heading_deg()));
+    const float sprite_size = 10.0f;
+    glm::mat4 model(1.0f);
+
+    /* glm::translate build or applies a 3D translation matrix to move objects or coordinates along X, Y and Z axes.
+       First argument is an existing glm::mat4 matrix. Using (1.0f) defines an identify matrix.
+       Second argument is a glm::vec3(x, y, z) offset specifying how far to move along each axis.
+     */
+
+    /* scale -> rotate -> translate */
+    model = glm::translate(model, glm::vec3(aircraft.position()));
+    model = glm::rotate(model, heading_rad, glm::vec3(0.0f, 0.0f, 1.0f));
+    model = glm::scale(model, glm::vec3(sprite_size, sprite_size, 1.0f));
+
+
+    glm::mat4 view(1.0f);
+    glm::mat4 projection = glm::ortho(-100.0f, 100.0f, -100.0f, 100.0f, -1.0f, 1.0f);
+
+    glm::mat4 model_view_projection = projection * view * model;
+
+
+    // 3. Upload uniforms
+    const GLint mvp_loc = glGetUniformLocation(shader_id, "model_view_projection");
+    if(mvp_loc != -1)
+	glUniformMatrix4fv(mvp_loc, 1, GL_FALSE, glm::value_ptr(model_view_projection));
+
+    const GLint texture_loc = glGetUniformLocation(shader_id, "sprite");
+    if(texture_loc != -1){
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, texture_id);
+	glUniform1i(texture_loc, 0);
+    }
+
+    // 4. Draw vertices
+    glBindVertexArray(vao_id);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glBindVertexArray(0);
 }
