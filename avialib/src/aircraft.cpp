@@ -1,6 +1,7 @@
 #include "../include/aircraft.h"
 #include <cstddef>
 #include <glm/ext/vector_float3.hpp>
+#include <glm/trigonometric.hpp>
 #include <string>
 #include <cmath>
 #include <sstream>
@@ -98,6 +99,13 @@ double aircraft_t::mass() const
 glm::dvec3 aircraft_t::velocity() const
 {
     return velocity_;
+}
+
+
+double aircraft_t::heading() const
+{
+    double ang_deg = glm::degrees(std::atan2(axes_[0].x, axes_[1].y));
+    return ang_deg < 0 ? ang_deg += 360 : ang_deg;
 }
 
 

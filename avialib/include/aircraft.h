@@ -108,6 +108,13 @@ namespace avialib
 	 */
 	double current_thrust() const;
 
+
+	/**
+	 * @brief Returns the current heading of the aircraft in degrees
+	 * @return Heading in degrees relative to +y axis clockwise
+	 */
+	double heading() const;
+
 	/**
 	 * @brief Returns the number of engines the power plant has
 	 * @return The number of engines
