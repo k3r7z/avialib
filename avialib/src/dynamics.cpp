@@ -13,7 +13,7 @@ void avialib::update_dynamics(avialib::aircraft_t &aircraft, double dt)
     /* Calculate the acceleration by using Newton's second law */
     glm::dvec3 acceleration = net_force / aircraft.mass();
 
-    const glm::dvec3 velocity = aircraft.acceleration() + acceleration * dt;
+    const glm::dvec3 velocity = aircraft.velocity() + acceleration * dt;
     const glm::dvec3 position = aircraft.position() + velocity * dt;
 
     aircraft.set_acceleration(acceleration);

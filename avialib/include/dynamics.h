@@ -11,18 +11,14 @@ using avialib::aircraft_t;
 
 namespace avialib {
 
-    namespace constants {
+    /**
+     * @namespace environment
+     * @brief Groups most relevant natural constants for the simulation
+     */
+    namespace environment {
 	constexpr double SEA_LEVEL_DENSITY = 1.225;		///< kg/m3 at mean sea level
 	constexpr glm::dvec3 GRAVITY {0.0, 0.0, -9.81};		///< gravity vector
     }
-
-    /**
-     * @struct environment
-     * @brief Groups most relevant natural constants for the simulation
-     */
-    struct environment {
-
-    };
 
 
     /**
@@ -47,8 +43,6 @@ namespace avialib {
      * @return The drag force vector
      */
     static glm::dvec3 drag_force(const aircraft_t &aircraft);
-
-    
     
 }
 
