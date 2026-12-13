@@ -34,7 +34,7 @@ namespace avialib
 	glm::dvec3 acceleration_;             		///< Acceleration
 	glm::dmat3 axes_;				///< Aircraft orthonormal axes (forward, right and upwards)
 	double mass_;  					///< Total aircraft mass
-	std::vector<avialib::engine_t> engines_;	///< List of all engines the aircraft has
+	std::vector<avialib::Engine> engines_;	///< List of all engines the aircraft has
 
     public:
 	/**
@@ -45,7 +45,7 @@ namespace avialib
 	 * 
 	 * @param [in] config		Aircraft's initial configuration
 	 */
-        Aircraft(const aircraft_configuration_t &config);
+        Aircraft(const AircraftConfiguration &config);
 
 
 	/**
