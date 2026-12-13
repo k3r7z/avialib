@@ -4,13 +4,13 @@
 #include <glad/gl.h>
 
 
-class aircraft_sprite_t { 
+class AircraftSprite { 
 
  public:
-    aircraft_sprite_t();
-    ~aircraft_sprite_t();
-    aircraft_sprite_t(const aircraft_sprite_t&) = delete;
-    aircraft_sprite_t& operator=(const aircraft_sprite_t&) = delete;
+    AircraftSprite();
+    ~AircraftSprite();
+    AircraftSprite(const AircraftSprite&) = delete;
+    AircraftSprite& operator=(const AircraftSprite&) = delete;
     void draw(const avialib::aircraft_t& aircrfaft);
 
  private:

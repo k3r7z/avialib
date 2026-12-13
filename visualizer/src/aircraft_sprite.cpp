@@ -1,9 +1,10 @@
+#include <glm/trigonometric.hpp>
+#define STB_IMAGE_IMPLEMENTATION
 #include "shaders.h"
 #include "aircraft_sprite.h"
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>
-#define STB_IMAGE_IMPLEMENTATION
 #include <glm/glm.hpp>
 #include <cstdio>
 #include <cassert>
@@ -11,7 +12,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 
-aircraft_sprite_t::aircraft_sprite_t()
+AircraftSprite::AircraftSprite()
 {
     assert(load_texture() == 0);
     assert(init_vertex() == 0);
@@ -19,7 +20,7 @@ aircraft_sprite_t::aircraft_sprite_t()
 }
 
 
-int aircraft_sprite_t::load_texture()
+int AircraftSprite::load_texture()
 {
     int width = 0;
     int height = 0;
@@ -43,7 +44,7 @@ int aircraft_sprite_t::load_texture()
 }
 
 
-int aircraft_sprite_t::init_vertex()
+int AircraftSprite::init_vertex()
 {
     const float vertex[] = {
 	-0.5f, -0.5f,  0.0f, 0.0f,
@@ -89,7 +90,7 @@ int aircraft_sprite_t::init_vertex()
 }
 
 
-int aircraft_sprite_t::init_shaders()
+int AircraftSprite::init_shaders()
 {
     vert_shader_id = shaders::compile_shader(GL_VERTEX_SHADER, vert_shader_path);
     frag_shader_id = shaders::compile_shader(GL_FRAGMENT_SHADER, frag_shader_path);
@@ -136,18 +137,9 @@ int aircraft_sprite_t::init_shaders()
 }
 
 
-aircraft_sprite_t::~aircraft_sprite_t()
-{
-    glDeleteTextures(1, &texture_id);
-    glDeleteBuffers(1, &vbo_id);
-    glDeleteVertexArrays(1, &vao_id);
-    glDeleteShader(vert_shader_id);
-    glDeleteShader(frag_shader_id);
-    glDeleteProgram(shader_id);
-}
 
 
-void aircraft_sprite_t::draw(const avialib::aircraft_t& aircraft)
+void AircraftSprite::draw(const avialib::aircraft_t& aircraft)
 {
     glUseProgram(shader_id);
 
@@ -155,7 +147,6 @@ void aircraft_sprite_t::draw(const avialib::aircraft_t& aircraft)
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    const heading_rad = glm::radians(static_cast<float>(aircraft.heading_deg()));
     const float sprite_size = 10.0f;
     glm::mat4 model(1.0f);
 
@@ -166,9 +157,8 @@ void aircraft_sprite_t::draw(const avialib::aircraft_t& aircraft)
 
     /* scale -> rotate -> translate */
     model = glm::translate(model, glm::vec3(aircraft.position()));
-    model = glm::rotate(model, heading_rad, glm::vec3(0.0f, 0.0f, 1.0f));
+    model = glm::rotate(model, glm::radians(aircraft.heading()), glm::vec3(0.0f, 0.0f, 1.0f));
     model = glm::scale(model, glm::vec3(sprite_size, sprite_size, 1.0f));
-
 
     glm::mat4 view(1.0f);
     glm::mat4 projection = glm::ortho(-100.0f, 100.0f, -100.0f, 100.0f, -1.0f, 1.0f);
@@ -192,4 +182,15 @@ void aircraft_sprite_t::draw(const avialib::aircraft_t& aircraft)
     glBindVertexArray(vao_id);
     glDrawArrays(GL_TRIANGLES, 0, 6);
     glBindVertexArray(0);
+}
+
+
+AircraftSprite::~AircraftSprite()
+{
+    glDeleteTextures(1, &texture_id);
+    glDeleteBuffers(1, &vbo_id);
+    glDeleteVertexArrays(1, &vao_id);
+    glDeleteShader(vert_shader_id);
+    glDeleteShader(frag_shader_id);
+    glDeleteProgram(shader_id);
 }
