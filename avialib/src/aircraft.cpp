@@ -104,7 +104,7 @@ glm::dvec3 Aircraft::velocity() const
 
 double Aircraft::heading() const
 {
-    double ang_deg = glm::degrees(std::atan2(axes_[0].x, axes_[1].y));
+    double ang_deg = glm::degrees(std::atan2(axes_[0].x, axes_[0].y));
     return ang_deg < 0 ? ang_deg += 360 : ang_deg;
 }
 
