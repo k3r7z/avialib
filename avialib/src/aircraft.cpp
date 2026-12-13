@@ -12,9 +12,9 @@
 #include <stdexcept>
 #include <vector>
 
-using avialib::aircraft_t;
+using avialib::Aircraft;
 
-aircraft_t::aircraft_t(const aircraft_configuration_t &config)
+Aircraft::Aircraft(const aircraft_configuration_t &config)
     : position_(config.position),
       velocity_(config.velocity),
       acceleration_(config.acceleration),
@@ -43,30 +43,30 @@ aircraft_t::aircraft_t(const aircraft_configuration_t &config)
 }
 
 
-glm::dvec3 aircraft_t::forward() const
+glm::dvec3 Aircraft::forward() const
 {
     return axes_[0];
 }
 
 
-glm::dvec3 aircraft_t::right() const
+glm::dvec3 Aircraft::right() const
 {
     return axes_[1];
 }
 
 
-glm::dvec3 aircraft_t::up() const
+glm::dvec3 Aircraft::up() const
 {
     return axes_[2];
 }
 
-glm::dmat3 aircraft_t::axes() const
+glm::dmat3 Aircraft::axes() const
 {
     return axes_;
 }
 
 
-double aircraft_t::max_thrust() const
+double Aircraft::max_thrust() const
 {
     double total = 0.0;
     for(std::size_t i = 0; i < engines_.size(); ++i)
@@ -75,7 +75,7 @@ double aircraft_t::max_thrust() const
 }
 
 
-double aircraft_t::current_thrust() const
+double Aircraft::current_thrust() const
 {
     double total = 0.0;
     for(std::size_t i = 0; i < engines_.size(); ++i)
@@ -84,63 +84,63 @@ double aircraft_t::current_thrust() const
 }
 
 
-glm::dvec3 aircraft_t::position() const
+glm::dvec3 Aircraft::position() const
 {
     return position_;
 }
 
 
-double aircraft_t::mass() const
+double Aircraft::mass() const
 {
     return mass_;
 }
 
 
-glm::dvec3 aircraft_t::velocity() const
+glm::dvec3 Aircraft::velocity() const
 {
     return velocity_;
 }
 
 
-double aircraft_t::heading() const
+double Aircraft::heading() const
 {
     double ang_deg = glm::degrees(std::atan2(axes_[0].x, axes_[1].y));
     return ang_deg < 0 ? ang_deg += 360 : ang_deg;
 }
 
 
-glm::dvec3 aircraft_t::acceleration() const
+glm::dvec3 Aircraft::acceleration() const
 {
     return acceleration_;
 }
 
 
-void aircraft_t::set_position(glm::dvec3 position)
+void Aircraft::set_position(glm::dvec3 position)
 {
     position_ = position;
 }
 
 
-void aircraft_t::set_velocity(glm::dvec3 velocity)
+void Aircraft::set_velocity(glm::dvec3 velocity)
 {
     velocity_ = velocity;
 }
 
 
-void aircraft_t::set_acceleration(glm::dvec3 acceleration)
+void Aircraft::set_acceleration(glm::dvec3 acceleration)
 {
     acceleration_ = acceleration;
 }
 
 
 
-int aircraft_t::powerplant_size() const
+int Aircraft::powerplant_size() const
 {
     return engines_.size();
 }
 
 
-void aircraft_t::set_throttle(const std::vector<double> &setting)
+void Aircraft::set_throttle(const std::vector<double> &setting)
 {
     if(setting.size() != engines_.size()){
 	std::stringstream stream;
@@ -152,7 +152,7 @@ void aircraft_t::set_throttle(const std::vector<double> &setting)
 	engines_[i].set_throttle(setting[i]);
 }
 
-void aircraft_t::set_throttle(std::size_t engine, double value)
+void Aircraft::set_throttle(std::size_t engine, double value)
 {
     if(value < 0.0 || 1.0 < value)
 	throw std::invalid_argument("throttle value is outside [0.0, 1.0]");

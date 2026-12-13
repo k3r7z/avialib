@@ -9,10 +9,10 @@
 namespace avialib {
     
     /**
-     * @class engine_t
+     * @class Engine
      * @brief Aircraft engine abstraction
      */
-    class engine_t{
+    class Engine{
     	double MAX_THRUST;		///< The maximum force the engine can produce in newtons
 	double throttle_setting;	///< Throttle current setting
 
@@ -21,7 +21,7 @@ namespace avialib {
 	/**
 	 * @brief Initialization constructor
 	 */
-	explicit engine_t(double max_thrust);
+	explicit Engine(double max_thrust);
 	
 
 	/**

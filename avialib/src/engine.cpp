@@ -2,28 +2,28 @@
 #include <assert.h>
 #include <algorithm>
 
-using avialib::engine_t;
+using avialib::Engine;
     
-engine_t::engine_t(double max_thrust)
+Engine::Engine(double max_thrust)
     : MAX_THRUST(max_thrust),
       throttle_setting(0.0)
 {
     
 }
 
-double engine_t::max_thrust() const
+double Engine::max_thrust() const
 {
     return MAX_THRUST;
 }
     
 
-double engine_t::current_thrust() const
+double Engine::current_thrust() const
 {
     return throttle_setting * MAX_THRUST;
 }
 
 
-void engine_t::set_throttle(double setting)
+void Engine::set_throttle(double setting)
 {
     throttle_setting = std::clamp(setting, 0.0, 1.0);
 }

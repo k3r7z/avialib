@@ -18,7 +18,7 @@ namespace avialib {
 	glm::dvec3 acceleration{0.0};
 	glm::dmat3 axes;
 	double mass = 0.0;
-	std::vector<avialib::engine_t> engines;
+	std::vector<avialib::Engine> engines;
     };
 }
 

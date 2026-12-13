@@ -24,10 +24,10 @@ namespace avialib
 {
     
     /**
-     * @class aircraft_t
+     * @class Aircraft
      * @brief Represents a real physical aircraft in the simulation environment
      */
-    class aircraft_t
+    class Aircraft
     {
     	glm::dvec3 position_;         			///< Position relative to the origin in meters
 	glm::dvec3 velocity_;         			///< Velocity
@@ -45,7 +45,7 @@ namespace avialib
 	 * 
 	 * @param [in] config		Aircraft's initial configuration
 	 */
-        aircraft_t(const aircraft_configuration_t &config);
+        Aircraft(const aircraft_configuration_t &config);
 
 
 	/**

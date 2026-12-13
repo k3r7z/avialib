@@ -7,7 +7,7 @@
 #include "aircraft.h"
 #include <glm/detail/qualifier.hpp>
 
-using avialib::aircraft_t;
+using avialib::Aircraft;
 
 namespace avialib {
 
@@ -27,14 +27,14 @@ namespace avialib {
      * @param[in, out] aircraft	Pointer to the aircraft instance.
      * @param[in]      dt 		Step time between frames.
      */
-    void update_dynamics(avialib::aircraft_t &aircraft, double dt);
+    void update_dynamics(avialib::Aircraft &aircraft, double dt);
 
     /**
      * @brief Calculates the thrust force produced by the aircraft's power plant
      * @param aircraft The aircraft owner of the power plant
      * @return The thrust vector in newton units
      */
-    static glm::dvec3 thrust_force(const aircraft_t &aircraft);
+    static glm::dvec3 thrust_force(const Aircraft &aircraft);
 
 
     /**
@@ -42,7 +42,7 @@ namespace avialib {
      * @param aircraft The aircraft
      * @return The drag force vector
      */
-    static glm::dvec3 drag_force(const aircraft_t &aircraft);
+    static glm::dvec3 drag_force(const Aircraft &aircraft);
     
 }
 
