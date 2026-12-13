@@ -4,7 +4,6 @@
 #include <glm/ext/matrix_float3x3.hpp>
 #include <stdbool.h>
 #include <stdio.h>
-#include <array>
 #include <stdlib.h>
 #include <unistd.h>
 #include <GLFW/glfw3.h>
@@ -14,9 +13,27 @@
 #include <backends/imgui_impl_opengl3.h>
 
 
-const double UPDATE_INTERVAL = 0.001;
+/**
+ * Normalized controls for the aircraft
+ */ 
+struct AircraftControls {
+    std::vector<double> thr_setting;
+    double ailerons_pos = 0.0;
+    double stabilizer_pos = 0.0;
+    double rudder_pos = 0.0;
+};
 
 int main(void){
+
+    glfwInit();
+    GLFWwindow *window = glfwCreateWindow(800, 600, "Test", NULL, NULL);
+    assert(window);
+    glfwMakeContextCurrent(window);
+    
+    ImGuiContext *gui_context = ImGui::CreateContext();
+    ImGui::SetCurrentContext(gui_context);
+    ImGui_ImplGlfw_InitForOpenGL(window,true);
+    ImGui_ImplOpenGL3_Init("#version 330");
 
     avialib::aircraft_configuration_t config {
 	.position = {0,0,0},
@@ -28,21 +45,11 @@ int main(void){
     };
     
     avialib::aircraft_t aircraft(config);
-    aircraft_sprite_t aircraft_sprite;
-    std::vector<double> thr_setting = {0.0, 0.0, 0.0, 0.0};
+    std::vector<double> thr_setting = {0.0};
     float ailerons_pos = 0.0;
     float stabilizer_pos = 0.0;
     const double dt = 1.0 / 240.0;
-
-    glfwInit();
-    GLFWwindow *window = glfwCreateWindow(800, 600, "Test", NULL, NULL);
-    assert(window);
-    glfwMakeContextCurrent(window);
-    
-    ImGuiContext *gui_context = ImGui::CreateContext();
-    ImGui::SetCurrentContext(gui_context);
-    ImGui_ImplGlfw_InitForOpenGL(window,true);
-    ImGui_ImplOpenGL3_Init("#version 330");
+    AircraftSprite aircraft_sprite;
     
     while(!glfwWindowShouldClose(window)){
 	glfwPollEvents();
