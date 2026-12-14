@@ -1,3 +1,4 @@
+#include "aircraft_configuration.h"
 #include "avialib.h"
 #include "aircraft_sprite.h"
 #include <cstddef>
@@ -35,16 +36,17 @@ int main(void){
     ImGui_ImplGlfw_InitForOpenGL(window,true);
     ImGui_ImplOpenGL3_Init("#version 330");
 
-    avialib::aircraft_configuration_t config {
-	.position = {0,0,0},
-	.velocity = {10,0,0},
-	.acceleration = {0,0,0},
-	.axes = glm::dmat3(1.0),
-	.mass = 1000.,
-	.engines = { avialib::engine_t(1000.0) }
-    };
     
-    avialib::aircraft_t aircraft(config);
+    avialib::Aircraft aircraft(
+	{
+	    .position = {0,0,0},
+	    .velocity = {10,0,0},
+	    .acceleration = {0,0,0},
+	    .axes = glm::dmat3(1.0),
+	    .mass = 1000.,
+	    .engines = { avialib::Engine(1000.0) }
+	}
+    );
     std::vector<double> thr_setting = {0.0};
     float ailerons_pos = 0.0;
     float stabilizer_pos = 0.0;
